@@ -1,6 +1,5 @@
 # Comprehensive Git Cheat Sheet 🚀
 
-A structured, practical reference guide covering fundamental to advanced Git commands, real-world workflows, and best practices.
 
 ---
 
@@ -494,5 +493,3 @@ git sw -c feature/quick-fix
 | **Accidentally deleted or reset a branch** | Hard reset or deleted branch | Find the dangling commit SHA using `git reflog`, then checkout or branch from it: `git switch -c restored-branch <SHA>` |
 
 ---
-
-*Keep this reference handy whenever you are coding, branching, or collaborating!*

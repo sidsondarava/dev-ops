@@ -271,6 +271,52 @@ target_link_libraries(app_cli PRIVATE engine)
 
 ---
 
+### Cleaning and Rebuilding
+
+The cleanest, cross-platform way to clean and rebuild a CMake project (works with Make, Ninja, Visual Studio, etc.) is using the `--clean-first` flag from your project root:
+
+```bash
+cmake --build build --clean-first
+```
+
+*(Replace `build` with the name of your actual build directory.)*
+
+**Other Common Ways:**
+
+1. **Clean and build in two separate steps**
+   If you want to run them individually:
+   ```bash
+   # Clean only
+   cmake --build build --target clean
+
+   # Build only
+   cmake --build build
+   ```
+
+2. **Full "hard clean" (wipes CMake cache)**
+   `--clean-first` only deletes compiled object files and binaries; it keeps `CMakeCache.txt`. If you changed `CMakeLists.txt`, switched compilers, or added/removed dependencies, delete the build folder and reconfigure from scratch:
+   ```bash
+   # Linux / macOS
+   rm -rf build && cmake -B build && cmake --build build
+
+   # Windows (PowerShell)
+   Remove-Item -Recurse -Force build; cmake -B build; cmake --build build
+   ```
+
+3. **Multi-config generators (Visual Studio / Xcode)**
+   If you are using a multi-configuration generator, specify the build type with `--config`:
+   ```bash
+   cmake --build build --config Release --clean-first
+   ```
+
+4. **Speed up the rebuild**
+   Add `-j` to compile in parallel across all available CPU cores:
+   ```bash
+   cmake --build build --clean-first -j
+   ```
+
+---
+
 ### Quick Syntax Summary Table
 
 | What You Want To Do | CMake Command |
